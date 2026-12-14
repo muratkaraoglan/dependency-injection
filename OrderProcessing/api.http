@@ -1,0 +1,58 @@
+### Order Processing — Dependency Injection
+### Base URL: http://localhost:5000
+### Start: dotnet run --project OrderProcessing
+### Open in Rider (HTTP Client) or VS Code / Visual Studio (REST Client extension)
+###
+### Tip: run requests one section at a time. On the stub most routes return 404 until Program.cs is implemented.
+
+@baseUrl = http://localhost:5000
+
+### ============================================================================
+### DI Endpoints (this assignment)
+### ============================================================================
+
+### POST /orders — create order
+### Expected (when complete): 200, JSON with id (first order typically 1), createdAt, productId "A1",
+### quantity 6, total 54 (10*6 with 10% discount because quantity > 5)
+# @name createOrder
+POST {{baseUrl}}/orders?productId=A1&quantity=6&unitPrice=10
+
+### GET /orders — all orders (includes the one from createOrder)
+GET {{baseUrl}}/orders
+
+### GET /di-demo — lifetimes (run twice; scoped.instanceId must CHANGE between requests)
+### Also check response headers: X-DI-Singleton-Instance, X-DI-Scoped-Instance, X-DI-Transient-Instance
+### Expected JSON keys: singleton, scoped, transient (each with instanceId, createdAt)
+GET {{baseUrl}}/di-demo
+
+### GET /di-demo — second call (compare scoped.instanceId to previous response)
+GET {{baseUrl}}/di-demo
+
+### GET /factory-demo — standard pricing (discount when quantity > 5)
+### Expected: total 54 for price=10, quantity=6, serviceType=standard
+GET {{baseUrl}}/factory-demo?price=10&quantity=6&serviceType=standard
+
+### GET /factory-demo — simple pricing (no discount)
+### Expected: total 60 for price=10, quantity=6, serviceType=simple
+GET {{baseUrl}}/factory-demo?price=10&quantity=6&serviceType=simple
+
+### GET /factory-demo — default serviceType (standard) when omitted
+### Expected: total 50 for price=10, quantity=5 (no discount; quantity not > 5)
+GET {{baseUrl}}/factory-demo?price=10&quantity=5
+
+### ============================================================================
+### Validation / factory errors (DI assignment — HTTP 500 until Error Handling)
+### After the Error Handling assignment these become 400 with Problem Details JSON.
+### ============================================================================
+
+### POST /orders — empty productId → 500 (before EH) / 400 Invalid Order (after EH)
+POST {{baseUrl}}/orders?productId=&quantity=5&unitPrice=10
+
+### POST /orders — zero quantity → 500 (before EH) / 400 Invalid Order (after EH)
+POST {{baseUrl}}/orders?productId=A1&quantity=0&unitPrice=10
+
+### POST /orders — negative unit price → 500 (before EH) / 400 Invalid Order (after EH)
+POST {{baseUrl}}/orders?productId=A1&quantity=5&unitPrice=-10
+
+### GET /factory-demo — unknown serviceType → 500 (before EH) / 400 Invalid Argument (after EH)
+GET {{baseUrl}}/factory-demo?price=10&quantity=5&serviceType=invalid
