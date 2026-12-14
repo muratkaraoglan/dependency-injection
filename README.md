@@ -1,9 +1,5 @@
 # Order Processing: Dependency Injection in ASP.NET Core
 
-Intermediate level task for Dependency Injection (DI) patterns, service lifetimes, factory pattern, and Minimal API method injection.
-
-**Estimated time:** ~3 hours
-
 Requires [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later.
 
 ## Prerequisites
