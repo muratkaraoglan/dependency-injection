@@ -233,6 +233,3 @@ dotnet test --verbosity normal
 
 Public suite: services, lifetimes, factory, `OrderResult.Id`, integration endpoints. Grading: `dotnet build` + **50/50** + analyzers; AutoCode may run additional hidden checks.
 
-## Notice
-
-Training material for the ASP.NET Core course. Not intended for production use.
